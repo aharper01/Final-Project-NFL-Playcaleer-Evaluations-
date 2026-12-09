@@ -71,30 +71,6 @@ df = df.merge(game_qb_share, on=["game_id", "posteam"], how="left")
 df["starter_qb_share"] = df["starter_qb_share"].fillna(1.0)
 df["roster_volatility_rv"] = 1.0 - df["starter_qb_share"]
 
-# Load master playcallers lookup table from repo root
-playcallers = pd.read_csv("master_playcallers.csv")
-
-# Merge on season and team, then keep the active week window for each stint
-merged = df.merge(
-    playcallers,
-    left_on=["season", "posteam"],
-    right_on=["season", "team"],
-    how="left",)
-merged = merged[
-    (merged["week"] >= merged["week_start"]) &
-    (merged["week"] <= merged["week_end"])
-].copy()
-
-# Guardrails to catch dropped plays or overlapping week windows
-assert len(merged) == len(df), (
-    f"Row count changed after merge: expected {len(df)}, got {len(merged)}")
-assert merged["playcaller_id"].isna().sum() == 0, (
-    f"Unmatched playcaller_id rows: {merged['playcaller_id'].isna().sum()}")
-
-# Optional: drop redundant 'team' column since 'posteam' is already present
-merged = merged.drop(columns=["team"])
-df = merged
-
 # Save checkpoint file
 df.to_parquet("clean_plays.parquet", index=False)
 print(f"Done! Saved {len(df):,} plays to clean_plays.parquet")
