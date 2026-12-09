@@ -3,7 +3,7 @@ import polars as pl
 import pandas as pd
 
 # Load data 
-seasons = list(range(2006, 2027))
+seasons = list(range(2006, 2026))
 print(f"Downloading play-by-play data for {len(seasons)} seasons...")
 pbp = nfl.load_pbp(seasons)
 
