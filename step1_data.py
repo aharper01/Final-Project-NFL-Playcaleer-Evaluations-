@@ -1,3 +1,20 @@
+# First you need to download these 
+!pip install nflreadpy polars pandas pyarrow
+!pip install -q qiskit qiskit-aer
+!pip install -q adjustText
+"""
+### Data Preparation & Feature Engineering (`step1_data.py`)
+
+This script downloads 20 years of NFL play-by-play data (2006–2025) using `nflreadpy`, strips out special teams and incomplete records,
+and keeps only valid offensive runs and passes along with the core game-state columns needed for modeling. 
+To keep the optimization clean and consistent, it simplifies every offensive snap into four strategic buckets
+(`run`, `play_action`, `deep_pass`, and `short_pass`) and adds a simple `is_turnover` flag whenever a play ends in an interception or lost fumble.
+
+Next, the script measures quarterback injury impact through a Roster Volatility ($R_v$) score. For every team and season, 
+it identifies the primary starting quarterback based on total pass attempts and calculates what share of passes in each individual game
+were thrown by a backup instead of the main starter, producing a score from `0` (healthy starter played the entire game) up toward `1` .
+Finally, the cleaned dataset is exported as `clean_plays.parquet` for the downstream modeling scripts.
+"""
 import nflreadpy as nfl
 import polars as pl
 import pandas as pd
@@ -75,3 +92,4 @@ df["roster_volatility_rv"] = 1.0 - df["starter_qb_share"]
 df.to_parquet("clean_plays.parquet", index=False)
 print(f"Done! Saved {len(df):,} plays to clean_plays.parquet")
 df[["game_id", "posteam", "down", "ydstogo", "strategy_bucket", "epa", "roster_volatility_rv"]].head(10)
+
