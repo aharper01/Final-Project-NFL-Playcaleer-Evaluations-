@@ -3,15 +3,30 @@ import numpy as np
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import log_loss, brier_score_loss
 
-# Load data
-off_pbp = pd.read_parquet("data/clean_plays.parquet")
-playcallers_raw = pd.read_csv("data/master_playcallers.csv")
+"""
+### Playcaller Attribution & Feature Engineering (`step2_features.py`)
 
-# Rename 'team' -> 'posteam' to match nflreadpy   (this is using my master_playcallers.csv)
+This script links every offensive snap from `clean_plays.parquet` to the exact coach calling the play using
+`master_playcallers.csv`. It expands each coordinator's active week range into individual game weeks, verifies
+there are no overlapping assignments or duplicate plays during the join, 
+and flags any team-weeks that have not been mapped yet.
+
+Once the plays are attributed to a playcaller, the script engineers core situational features 
+including play success, pass rate over expected, red-zone indicators, 
+explosive plays, and down-and-distance buckets. It also trains a baseline logistic regression 
+model on game-state context to score how predictable each offense's 
+run-pass tendencies are, merges season-level quarterback efficiency baselines onto every snap,
+and saves the enriched dataset as `featured_plays.parquet`.
+"""
+# Load data
+off_pbp = pd.read_parquet("clean_plays.parquet")
+playcallers_raw = pd.read_csv("master_playcallers.csv")
+
+# Rename 'team' - 'posteam' to match nflreadpy   (this is using my master_playcallers.csv)
 if "team" in playcallers_raw.columns:
     playcallers_raw = playcallers_raw.rename(columns={"team": "posteam"})
 
-# 2. Bug-free merge (Expand week ranges BEFORE merging)
+# Bug-free merge 
 def expand_playcaller_weeks(df):
     rows = []
     for _, r in df.iterrows():
@@ -44,7 +59,7 @@ else:
 # Bug Fix #2: Safe duplicate check that works on both partial and complete CSVs
 assert not merged.duplicated(subset=["game_id", "play_id"]).any(), "Duplicate plays created during merge!"
 
-# 3. PLAY-LEVEL FEATURE ENGINEERING
+#play-level feature engineering
 print("Engineering play-level features...")
 merged["is_pass"] = (merged["play_type"] == "pass").astype(int)
 merged["success"] = (merged["epa"] > 0).astype(int)
@@ -70,7 +85,7 @@ def get_situation_bucket(row):
 
 merged["situation_bucket"] = merged.apply(get_situation_bucket, axis=1)
 
-#  Predictability Model prototype (Run/Pass Log-Loss & Brier Score)
+# Predictability Model prototype (Run/Pass Log-Loss & Brier Score)
 print("Training baseline run/pass predictability model...")
 feature_cols = [c for c in ["down", "ydstogo", "yardline_100", "score_differential", "game_seconds_remaining", "shotgun", "no_huddle"] if c in merged.columns]
 model_df = merged.dropna(subset=feature_cols + ["is_pass"]).copy()
@@ -110,5 +125,5 @@ qb_stats = (
 merged = merged.merge(qb_stats, on=["season", "posteam", "passer_player_id"], how="left")
 
 # Save checkpoint ready for Qiskit optimization & quadrant plotting
-merged.to_parquet("data/featured_plays.parquet", index=False)
-print("Saved data/featured_plays.parquet successfully!")
+merged.to_parquet("featured_plays.parquet", index=False)
+print("featured_plays.parquet successfully!")
