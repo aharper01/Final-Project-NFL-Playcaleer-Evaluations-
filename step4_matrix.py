@@ -15,7 +15,7 @@ Aggressive Gamblers, Conservative Callers, and Sub-Optimal Callers—and exports
 Finally, it builds an interactive Plotly scatter chart saved as `playcaller_matrix.html` where users can hover over coaches to 
 inspect their full stats, toggle archetypes in the legend, and use dropdown menus to filter by NFL era or minimum play count.
 """
-# LOAD QUANTUM-SCORED PLAYS FROM STEP 3
+# load quantum-scored plays from step 3
 df = pd.read_parquet("quantum_scored_plays.parquet")
 
 
