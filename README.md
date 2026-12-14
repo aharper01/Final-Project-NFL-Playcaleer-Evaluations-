@@ -79,4 +79,29 @@ Finally, I want to test whether these metrics can predict real-world coaching jo
 * Egger, D. J., Gambella, C., Marecek, J., McFaddin, S., Mevissen, M., Raymond, R., Simonetto, A., Woerner, S., & Yndurain, E. (2020). Quantum computing for finance: State-of-the-art and future prospects. *IEEE Transactions on Quantum Engineering*, 1, 1–24.
 * Farhi, E., Goldstone, J., & Gutmann, S. (2014). A Quantum Approximate Optimization Algorithm. *arXiv preprint arXiv:1411.4028*.
 * IBM Quantum. (2024). *Qiskit: An Open-Source Framework for Quantum Computing*. https://www.ibm.com/quantum/qiskit
-* Yurko, R., Ventura, S., & Horowitz, M. (2019). nflWAR: A reproducible method for offensive player evaluation in football. *Journal of Quantitative Analysis in Sports*, 15(3), 163–183
+* Yurko, R., Ventura, S., & Horowitz, M. (2019). nflWAR: A reproducible method for offensive player evaluation in football. *Journal of Quantitative Analysis in Sports*, 15(3), 163–183*
+
+# Quantum-Optimized NFL Playcaller Evaluation Framework
+
+A 5-step data engineering and quantum optimization pipeline evaluating NFL playcaller efficiency, ball security, and situational strategy across 20 seasons (2006–2025).
+
+## Installation
+
+Open your terminal, navigate into this project directory, and install the required Python packages:
+
+pip install nflreadpy polars pandas pyarrow scikit-learn scipy qiskit qiskit-aer plotly matplotlib adjustText
+
+# Step 1: Download 2006–2025 NFL play-by-play data and compute Roster Volatility (Rv)
+python step1_data.py
+
+# Step 2: Map playcallers and engineer situational features
+python step2_features.py
+
+# Step 3: Run QAOA quantum optimization across game states
+python step3_quantum.py
+
+# Step 4: Generate coach rankings CSV and interactive Plotly Risk vs. Reward matrix
+python step4_matrix.py
+
+# Step 5: Launch interactive single-coach lookup and 3-panel breakdown chart
+python Step5_Look-Up.py
