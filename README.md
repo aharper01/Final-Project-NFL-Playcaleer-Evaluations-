@@ -89,8 +89,15 @@ A 5-step data engineering and quantum optimization pipeline evaluating NFL playc
 
 Open your terminal, navigate into this project directory, and install the required Python packages:
 
+```bash
 pip install nflreadpy polars pandas pyarrow scikit-learn scipy qiskit qiskit-aer plotly matplotlib adjustText
+```
 
+## Running the Pipeline
+
+Run the five scripts in order:
+
+```bash
 # Step 1: Download 2006–2025 NFL play-by-play data and compute Roster Volatility (Rv)
 python step1_data.py
 
@@ -105,3 +112,4 @@ python step4_matrix.py
 
 # Step 5: Launch interactive single-coach lookup and 3-panel breakdown chart
 python Step5_Look-Up.py
+```
