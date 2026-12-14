@@ -1,7 +1,7 @@
 # First you need to download these 
-!pip install nflreadpy polars pandas pyarrow
-!pip install -q qiskit qiskit-aer
-!pip install -q adjustText
+pip install nflreadpy polars pandas pyarrow
+pip install -q qiskit qiskit-aer
+pip install -q adjustText
 """
 Data Preparation & Feature Engineering (`step1_data.py`)
 
