@@ -2,6 +2,7 @@
 pip install nflreadpy polars pandas pyarrow
 pip install -q qiskit qiskit-aer
 pip install -q adjustText
+sed -i '' '/pip install/d' step1_data.py && python step1_data.py
 """
 Data Preparation & Feature Engineering (`step1_data.py`)
 
