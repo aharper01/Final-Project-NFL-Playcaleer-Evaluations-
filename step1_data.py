@@ -3,7 +3,7 @@
 !pip install -q qiskit qiskit-aer
 !pip install -q adjustText
 """
-### Data Preparation & Feature Engineering (`step1_data.py`)
+Data Preparation & Feature Engineering (`step1_data.py`)
 
 This script downloads 20 years of NFL play-by-play data (2006–2025) using `nflreadpy`, strips out special teams and incomplete records,
 and keeps only valid offensive runs and passes along with the core game-state columns needed for modeling. 
