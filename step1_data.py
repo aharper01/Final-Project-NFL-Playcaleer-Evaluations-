@@ -91,5 +91,4 @@ df["roster_volatility_rv"] = 1.0 - df["starter_qb_share"]
 # Save checkpoint file
 df.to_parquet("clean_plays.parquet", index=False)
 print(f"Done! Saved {len(df):,} plays to clean_plays.parquet")
-df[["game_id", "posteam", "down", "ydstogo", "strategy_bucket", "epa", "roster_volatility_rv"]].head(10)
-
+print(df[["game_id", "posteam", "down", "ydstogo", "strategy_bucket", "epa", "roster_volatility_rv"]].head(10))
