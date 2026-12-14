@@ -1,5 +1,4 @@
-#Fallback
-sed -i '' '/pip install/d' step1_data.py && python step1_data.py
+
 """
 Data Preparation & Feature Engineering (`step1_data.py`)
 
