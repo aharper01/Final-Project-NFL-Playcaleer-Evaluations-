@@ -5,7 +5,7 @@ from qiskit import QuantumCircuit
 from qiskit_aer import AerSimulator
 
 # Load featured plays from scrpit 2
-df = pd.read_parquet("data/featured_plays.parquet")
+df = pd.read_parquet("featured_plays.parquet")
 
 BUCKETS = ["run", "short_pass", "deep_pass", "play_action"]
 SIMULATOR = AerSimulator()
@@ -131,13 +131,13 @@ for (sit, rv_t), group in state_stats.groupby(["situation_bucket", "rv_tier"]):
     })
 
 optimal_policy_df = pd.DataFrame(optimal_rows)
-optimal_policy_df.to_csv("data/optimal_policies.csv", index=False)
+optimal_policy_df.to_csv("optimal_policies.csv", index=False)
 
 # Merge optimal recommendations back to plays & score policy agreement
 df = df.merge(optimal_policy_df, on=["situation_bucket", "rv_tier"], how="left")
 df["policy_agreement"] = (df["strategy_bucket"] == df["qaoa_optimal_play"]).astype(int)
 
-df.to_parquet("data/quantum_scored_plays.parquet", index=False)
+df.to_parquet("quantum_scored_plays.parquet", index=False)
 print("Done! Saved data/quantum_scored_plays.parquet")
 print("\nSample QAOA Policy Table:")
 print(optimal_policy_df.head(12))
