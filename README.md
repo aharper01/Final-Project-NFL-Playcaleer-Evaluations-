@@ -58,7 +58,7 @@ Plotting all 163 qualifying playcallers (2006–2025) across the 50th percentile
 3. **Conservative Callers (Bottom-Left - Low Yield, Low Danger):** Risk averse playcallers who protect possession at the expense of scoring efficiency (e.g., Darrell Bevell, Brian Schottenheimer, Pat Shurmur).
 4. **Sub-Optimal Callers (Bottom-Right - Low Yield, High Danger):** Coaches who suffer high turnover rates without commensurate offensive yield (e.g., Keith Rowen, Mike Martz, Scott Linehan).
 
-(<img width="1080" height="740" alt="newplot" src="https://github.com/user-attachments/assets/404b03fd-ebff-4246-893c-fe0639b8140b" />
+<img width="1080" height="740" alt="newplot" src="https://github.com/user-attachments/assets/404b03fd-ebff-4246-893c-fe0639b8140b" />
 
 
 ### 6.2 Examples
