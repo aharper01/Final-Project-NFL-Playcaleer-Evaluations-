@@ -11,15 +11,15 @@ Modern football analytics relies heavily on Expected Points Added (EPA) and Win 
 
 In parallel, quantum combinatorial optimization specifically QAOA introduced by Farhi et al. (2014)—has been applied to financial portfolio optimization (Egger et al., 2020) and resource allocation under uncertainty, where expected returns must be balanced against variance and tail-risk penalties.
 
-**How Our Approach Differs:**
-1. **Playcaller Attribution:** Raw NFL datasets record only the head coach and team, omitting mid-season coordinator changes or non-playcalling head coaches. We construct a custom week-level playcaller lookup dataset covering 20 seasons (2006–2025) to attribute every snap to the exact human calling the play.
+**How Approach Differs:**
+1. **Playcaller Attribution:** Raw NFL datasets record only the head coach and team, omitting midseason coordinator changes or non-playcalling head coaches. We construct a custom week level playcaller lookup dataset covering 20 seasons (2006–2025) to attribute every snap to the exact human calling the play.
 2. **Injury-Adjusted Risk Scaling ($R_v$):** Unlike static PROE or EPA models, our framework dynamically scales turnover risk penalties based on quarterback availability ($R_v$), capturing how a rational strategist must adapt when a backup quarterback enters the game.
 3. **Quantum Combinatorial Framing:** Rather than evaluating single-variable run/pass splits, we map four distinct strategic play buckets onto a 4-qubit QAOA Hamiltonian to solve the competing trade-off between expected point yield and ball-security risk.
 
 ## 4. Research Questions
-1. **RQ1 (Decision Isolation):** Can a hybrid classical-quantum optimization pipeline separate a coordinator's strategic playcalling quality from player execution variance and quarterback injuries across 20 seasons of NFL data?
+1. **RQ1 (Decision Isolation):** Can a hybrid classical quantum optimization pipeline separate a coordinator's strategic playcalling quality from player execution variance and quarterback injuries across 20 seasons of NFL data?
 2. **RQ2 (Injury Adaptation):** How does accounting for Roster Volatility ($R_v$) distinguish adaptive playcallers who protect the ball with backup quarterbacks from rigid playcallers whose turnover rates spike under roster attrition?
-3. **RQ3 (Strategic Archetypes):** When evaluated across Efficiency Yield and Ball Danger indices, do NFL playcallers cluster into distinct, interpretable strategic archetypes that correlate with long-term career longevity and offensive stability?
+3. **RQ3 (Strategic Archetypes):** When evaluated across Efficiency Yield and Ball Danger indices, do NFL playcallers cluster into distinct, interpretable strategic archetypes that correlate with long term career longevity and offensive stability?
 
 ## 5. Solution Approach
 
@@ -33,7 +33,7 @@ We ingested 20 seasons (2006–2025) of NFL play-by-play data via `nflreadpy` (C
 Because public play-by-play feeds do not identify the offensive playcaller, we built a custom `master_playcallers.csv` mapping table (`playcaller_id`, display `name`, `posteam`, `season`, `week_start`, `week_end`, `role`, and `head_coach`) and joined it at the `(season, team, week)` level.
 
 ### 5.2 Key Assumptions & Data Decisions
-To keep messy real-world football data from skewing my rankings, I built three practical safeguards into the pipeline. First, I limited career evaluations to playcallers with at least 300 plays—roughly four to five full games leaving 163 qualifying coaches so a single game interim fill in could not distort the percentile rankings. Second, I defined each team's true starting quarterback as whoever took the most snaps that season, measuring game-by-game Roster Volatility by how often a backup had to step in. While injuries happen at every position, losing a starting quarterback changes an offense's passing risk and defensive coverage more than anything else. Finally, because older NFL records from 2006 through 2008 did not consistently log play-action fakes, I sorted those earlier passes strictly by short versus deep throw distance so all twenty seasons could be compared on equal footing.
+To keep messy real world football data from skewing my rankings, I built three practical safeguards into the pipeline. First, I limited career evaluations to playcallers with at least 300 plays—roughly four to five full games leaving 163 qualifying coaches so a single game interim fill in could not distort the percentile rankings. Second, I defined each team's true starting quarterback as whoever took the most snaps that season, measuring game-by-game Roster Volatility by how often a backup had to step in. While injuries happen at every position, losing a starting quarterback changes an offense's passing risk and defensive coverage more than anything else. Finally, because older NFL records from 2006 through 2008 did not consistently log play-action fakes, I sorted those earlier passes strictly by short versus deep throw distance so all twenty seasons could be compared on equal footing.
 
 ### 5.3 Classical Baseline & Quantum QAOA Formulation
 First, a classical Logistic Regression baseline conditioned on pre-snap state variables (down, yards to go, field position, score differential, and shotgun alignment) quantified playcalling predictability via Log-Loss and Brier Score, while empirical state-action groupings computed baseline situational EPA and turnover rates ($P_{\text{TO}}$).
@@ -52,18 +52,18 @@ Coaches were evaluated across two percentile-normalized ($0\text{–}100$) compo
 ## 6. Solution & Results
 
 ### 6.1 Four Strategic Playcaller Archetypes
-Plotting all 163 qualifying playcallers (2006–2025) across the 50th-percentile median crosshairs reveals four distinct strategic archetypes:
-1. **Master Strategists (Top-Left — High Yield, Low Danger):** Coaches who maximize high-leverage efficiency while suppressing turnovers (e.g., Kliff Kingsbury, Matt LaFleur, Andy Reid, Todd Monken, Sean McVay).
-2. **Aggressive Gamblers (Top-Right — High Yield, High Danger):** High output offenses that generate strong EPA but accept elevated ball risk (e.g., Kyle Shanahan, Bruce Arians, Norv Turner, Bill Parcells).
-3. **Conservative Callers (Bottom-Left — Low Yield, Low Danger):** Risk averse playcallers who protect possession at the expense of scoring efficiency (e.g., Darrell Bevell, Brian Schottenheimer, Pat Shurmur).
-4. **Sub-Optimal Callers (Bottom-Right — Low Yield, High Danger):** Coaches who suffer high turnover rates without commensurate offensive yield (e.g., Keith Rowen, Mike Martz, Scott Linehan).
+Plotting all 163 qualifying playcallers (2006–2025) across the 50th percentile median crosshairs reveals four distinct strategic archetypes:
+1. **Master Strategists (Top-Left - High Yield, Low Danger):** Coaches who maximize high-leverage efficiency while suppressing turnovers (e.g., Kliff Kingsbury, Matt LaFleur, Andy Reid, Todd Monken, Sean McVay).
+2. **Aggressive Gamblers (Top-Right - High Yield, High Danger):** High output offenses that generate strong EPA but accept elevated ball risk (e.g., Kyle Shanahan, Bruce Arians, Norv Turner, Bill Parcells).
+3. **Conservative Callers (Bottom-Left - Low Yield, Low Danger):** Risk averse playcallers who protect possession at the expense of scoring efficiency (e.g., Darrell Bevell, Brian Schottenheimer, Pat Shurmur).
+4. **Sub-Optimal Callers (Bottom-Right - Low Yield, High Danger):** Coaches who suffer high turnover rates without commensurate offensive yield (e.g., Keith Rowen, Mike Martz, Scott Linehan).
 
 ### 6.2 Case Study Contrast & Top Veteran Validation
 Comparing two playcallers who both worked for the same franchise, the Arizona Cardinals, shows how my model separates smart coaching adjustments from bad injury luck.
 
-On the positive side, Kliff Kingsbury stands out as a top strategist across his six seasons and 6,349 plays with Arizona and Washington. Even though his starting quarterbacks missed roughly a fifth of their snaps due to injury, he ranked in the 97.5th percentile for efficiency while keeping his mistake risk down in the 18.4th percentile, averaging positive expected points per play and a low 1.76% turnover rate. My timeline breakdown shows that when he moved from Head Coach in Arizona to Offensive Coordinator in Washington in 2024 and 2025, his alignment with the model’s optimal play calls jumped to 13.4% and his scoring efficiency surged. Most importantly, across nearly 2,000 plays with backup quarterbacks on the field, he stayed disciplined—keeping his deep-pass rate steady at 8.9% instead of forcing risky throws which kept turnovers from spiking.
+On the positive side, Kliff Kingsbury stands out as a top strategist across his six seasons and 6,349 plays with Arizona and Washington. Even though his starting quarterbacks missed roughly a fifth of their snaps due to injury, he ranked in the 97.5th percentile for efficiency while keeping his mistake risk down in the 18.4th percentile, averaging positive expected points per play and a low 1.76% turnover rate. My timeline breakdown shows that when he moved from Head Coach in Arizona to Offensive Coordinator in Washington in 2024 and 2025, his alignment with the model’s optimal play calls jumped to 13.4% and his scoring efficiency surged. Most importantly, across nearly 2,000 plays with backup quarterbacks on the field, he stayed disciplined keeping his deep-pass rate steady at 8.9% instead of forcing risky throws which kept turnovers from spiking.
 
-On the opposite end, Keith Rowen’s 2006 season in Arizona shows what happens when a playcaller fails to adjust. Dealing with heavy quarterback injuries across nearly 60% of his 388 plays, Rowen never dialed back his risk, landing in the 99.4th percentile for ball danger and the 24.5th percentile for efficiency. His turnover rate climbed to 3.61% more than double Kingsbury’s—and his offense lost expected points on average before he was fired after a single year.These two examples directly back up my main claim: factoring quarterback injuries into a risk-versus-reward model clearly separates coaches who adapt to roster trouble from those whose playcalling falls apart under pressure.
+On the opposite end, Keith Rowen’s 2006 season in Arizona shows what happens when a playcaller fails to adjust. Dealing with heavy quarterback injuries across nearly 60% of his 388 plays, Rowen never dialed back his risk, landing in the 99.4th percentile for ball danger and the 24.5th percentile for efficiency. His turnover rate climbed to 3.61% more than double Kingsbury’s and his offense lost expected points on average before he was fired after a single year.These two examples directly back up my main claim: factoring quarterback injuries into a risk-versus-reward model clearly separates coaches who adapt to roster trouble from those whose playcalling falls apart under pressure.
 
 
 ## 7. Future Work
