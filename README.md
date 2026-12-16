@@ -58,7 +58,7 @@ Plotting all 163 qualifying playcallers (2006–2025) across the 50th percentile
 3. **Conservative Callers (Bottom-Left - Low Yield, Low Danger):** Risk averse playcallers who protect possession at the expense of scoring efficiency (e.g., Darrell Bevell, Brian Schottenheimer, Pat Shurmur).
 4. **Sub-Optimal Callers (Bottom-Right - Low Yield, High Danger):** Coaches who suffer high turnover rates without commensurate offensive yield (e.g., Keith Rowen, Mike Martz, Scott Linehan).
 
-### 6.2 Case Study Contrast & Top Veteran Validation
+### 6.2 Examples
 Comparing two playcallers who both worked for the same franchise, the Arizona Cardinals, shows how my model separates smart coaching adjustments from bad injury luck.
 
 On the positive side, Kliff Kingsbury stands out as a top strategist across his six seasons and 6,349 plays with Arizona and Washington. Even though his starting quarterbacks missed roughly a fifth of their snaps due to injury, he ranked in the 97.5th percentile for efficiency while keeping his mistake risk down in the 18.4th percentile, averaging positive expected points per play and a low 1.76% turnover rate. My timeline breakdown shows that when he moved from Head Coach in Arizona to Offensive Coordinator in Washington in 2024 and 2025, his alignment with the model’s optimal play calls jumped to 13.4% and his scoring efficiency surged. Most importantly, across nearly 2,000 plays with backup quarterbacks on the field, he stayed disciplined keeping his deep-pass rate steady at 8.9% instead of forcing risky throws which kept turnovers from spiking.
