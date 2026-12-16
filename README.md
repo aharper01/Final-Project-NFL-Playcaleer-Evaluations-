@@ -1,4 +1,4 @@
-# Quantifying Playcalling Efficiency Under Roster Volatility: A Quantum Optimization Framework for NFL Offensive Strategy
+# Quantum Optimization of NFL Playcalling Under Roster Volatility
 
 ## 1. Motivation
 In professional football, figuring out how good a playcaller actually is can be surprisingly tough. Standard stats like total yards, points per game, or raw expected points mix together a coach’s decision-making with how well the players execute and whether the roster stays healthy. A great play call can fail because a receiver drops the ball or a lineman misses a block, while a terrible call can still work if a star quarterback makes an incredible play on their own. On top of that, injuries to key players especially the starting quarterback completely change what an offense can safely do mid-season. When teams judge coaches using raw scoreboard numbers alone, I believe they often blame injury luck or player mistakes on bad coaching, leading to hasty firings and poor hiring decisions.
